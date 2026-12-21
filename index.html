@@ -177,6 +177,7 @@ function chooseSubject(course){
  $('statCards').textContent=cards.length;
  $('statUnsure').textContent=QUESTIONS.filter(q=>q.uncertain||!q.gradable).length;
  $('matchModeBtn').classList.toggle('hidden',!QUESTIONS.some(q=>q.format==='match'));
+ $('examModeBtn').classList.toggle('hidden',course!=='marketing');
  $('activeCourseTitle').textContent=config.title;
  $('activeCourseDescription').textContent=config.description;
  $('courseMeta').textContent=config.meta;
@@ -380,7 +381,7 @@ function syncExamSettings(m=mode){
  rules.append(E('b',{text:'Jako závěrečný test v InSIS. '}),document.createTextNode('U každé otázky může platit 0 až 5 tvrzení, zaškrtnutím říkáš, že tvrzení platí. Celá otázka správně = 1 b, každé špatně posouzené tvrzení −0,4 b (nejvýš −1 b za otázku). „Nechci odpovídat“ = 0 b. Ke splnění je potřeba 50 %.'));
  rules.append(E('br'),document.createTextNode(examCfg.set==='insis'
   ?`Sada E-test 23. 1. 2025: ${insisCount} otázek v původním pořadí, ${insisScored} se boduje${insisCount>insisScored?', u '+(insisCount-insisScored)+' je klíč sporný a do skóre se nepočítají':''}.`
-  :`Náhodný mix z ${poolSize} bodovaných otázek s výběrem${selectedCourse==='leadership'?'. Bodování je převzaté z pravidel testu Marketing 2':''}.`));
+  :`Náhodný mix z ${poolSize} bodovaných otázek s výběrem.`));
  const res=$('examResume');res.replaceChildren();
  const d=persist.examDraft;
  if(d&&!d.done&&d.ids?.length){
